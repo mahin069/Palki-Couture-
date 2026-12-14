@@ -1,0 +1,7 @@
+# Ignore local secrets and build artefacts.
+node_modules
+dist
+.env
+.env.local
+.DS_Store
+*.log

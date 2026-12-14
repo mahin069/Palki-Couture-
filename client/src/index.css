@@ -1,0 +1,117 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: light;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-cream text-ink font-sans antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-serif font-normal text-brown;
+  }
+
+  ::selection {
+    @apply bg-gold/25;
+  }
+
+  /* A refined, thin scrollbar to match the brand's restrained aesthetic. */
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #f1ead9;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #d9c79b;
+    border-radius: 999px;
+    border: 3px solid #f1ead9;
+  }
+}
+
+@layer components {
+  /* Small uppercase label used for eyebrows, navigation and buttons. */
+  .eyebrow {
+    @apply text-[11px] uppercase tracking-wider2 font-medium text-gold-dark;
+  }
+
+  .nav-link {
+    @apply text-[11px] uppercase tracking-luxe font-medium text-brown/80 transition-colors duration-300 hover:text-gold-dark;
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 text-[11px] uppercase tracking-luxe font-medium
+      transition-all duration-300 ease-luxe disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
+  .btn-primary {
+    @apply btn bg-brown text-cream px-7 py-3.5 hover:bg-gold-dark;
+  }
+
+  .btn-gold {
+    @apply btn bg-gold text-brown-deep px-7 py-3.5 hover:bg-gold-dark hover:text-cream;
+  }
+
+  .btn-outline {
+    @apply btn border border-brown/30 text-brown px-7 py-3.5 hover:border-gold hover:text-gold-dark;
+  }
+
+  .btn-ghost {
+    @apply btn text-brown/70 hover:text-gold-dark;
+  }
+
+  .field-label {
+    @apply block text-[11px] uppercase tracking-luxe text-brown/70 mb-2;
+  }
+
+  .field-input {
+    @apply w-full border border-line bg-ivory px-4 py-3 text-sm text-ink placeholder:text-muted/60
+      outline-none transition-colors duration-300 focus:border-gold;
+  }
+
+  .card-hairline {
+    @apply border border-line/70;
+  }
+
+  .hairline-divider {
+    @apply flex items-center justify-center gap-3 text-gold;
+  }
+}
+
+@layer utilities {
+  .container-shell {
+    @apply mx-auto w-full max-w-shell px-5 sm:px-8 lg:px-12;
+  }
+
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  /* Thin gold decorative rule with a centred diamond, mirroring the brand mark. */
+  .rule-diamond::before,
+  .rule-diamond::after {
+    content: '';
+    @apply block h-px w-10 bg-gold/50;
+  }
+
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+}
